@@ -1,0 +1,35 @@
+# Optional. Start:  docker compose up --build -d     Stop:  docker compose down
+# Requires a .env with VYOMA_API_KEYS (see .env.example); VYOMA_ENV=prod refuses to start without keys.
+services:
+  vyoma:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vyoma:1.0.0
+    env_file: [.env]
+    environment:                   # take precedence over env_file: container-internal settings must not be overridden by a native-run .env
+      VYOMA_ENV: ${VYOMA_ENV:-prod}
+      VYOMA_HOST: 0.0.0.0          # in-container bind only; the host side is published on 127.0.0.1 below
+      VYOMA_ALLOW_NONLOCAL_BIND: "1"
+      VYOMA_STATE_DIR: /data/state
+      VYOMA_ARTIFACTS_DIR: /data/artifacts
+    ports:
+      - "127.0.0.1:8000:8000"      # localhost only - never publish on 0.0.0.0
+    read_only: true                # immutable root filesystem
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 256
+    volumes:
+      - vyoma-data:/data           # the ONLY writable path: audit DB, signing key, model registry
+    restart: "no"                  # no uncontrolled background restarts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+volumes:
+  vyoma-data:

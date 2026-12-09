@@ -1,0 +1,20 @@
+# TEMPLATE for training on YOUR dataset (e.g. a LaDe file you downloaded). The column names on the right are PLACEHOLDERS:
+# open the real file / dataset card first (notebook 01) and fill in the true source column names. VYOMA never guesses a schema.
+dataset_id: lade                 # must exist in datasets/metadata/data_catalog.yaml (license gate; UNKNOWN licenses are refused)
+file: raw/lade/v1/delivery_sample.csv    # relative to the datasets directory; the path is confined to it
+task_id: lade_service_time
+capability: AI-02
+kind: regression                 # regression | classification
+target: service_min              # canonical names (left of 'mapping')
+time_col: date
+id_col: order_id
+features: [units, floor, cod]
+naive_col: units                 # optional: a column used as a naive baseline
+mapping:                         # canonical_name: source_column_in_your_file   (EDIT THESE)
+  service_min: SOURCE_SERVICE_MINUTES
+  date: SOURCE_DATE
+  order_id: SOURCE_ORDER_ID
+  units: SOURCE_UNITS
+  floor: SOURCE_FLOOR
+  cod: SOURCE_COD
+seed: 2026

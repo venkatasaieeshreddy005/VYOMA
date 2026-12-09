@@ -1,0 +1,148 @@
+{
+  "platform": "VYOMA Logistics Intelligence Platform",
+  "schema_version": "2.0",
+  "total_models": 7,
+  "zero_synthetic_models": true,
+  "models": [
+    {
+      "model_id": "demand",
+      "version": "demand_v1",
+      "capability": "AI-01",
+      "dataset": "Cainiao-AI/LaDe-D (5 cities, 4.51M orders)",
+      "data_origin": "REAL",
+      "rows_used": 79696,
+      "served_estimator": "ridge",
+      "champion_status": "ACTIVE_CHAMPION",
+      "performance_gate_passed": true,
+      "leakage_audit_passed": true,
+      "metrics": {
+        "test_mae": 18.6055,
+        "baseline_mae": 19.7985,
+        "conformal_90_coverage": 0.8271
+      },
+      "artifact_path": "lade_demand_5cities/lade_demand_5cities/model.joblib",
+      "artifact_sha256": "1add8ff3c5be2571763c777675f2f552e97af97a1a0b3bf480cae8f40a4770c8",
+      "registered_utc": "2026-12-02T14:40:24+00:00"
+    },
+    {
+      "model_id": "service_time",
+      "version": "service_time_v2",
+      "capability": "AI-02",
+      "dataset": "Amazon LMRRC (898k US stops)",
+      "data_origin": "BENCHMARK",
+      "rows_used": 898413,
+      "served_estimator": "naive_column",
+      "champion_status": "ACTIVE_CHAMPION",
+      "performance_gate_passed": false,
+      "leakage_audit_passed": true,
+      "metrics": {
+        "test_mae": 0.9023,
+        "baseline_mae": 0.9023,
+        "conformal_90_coverage": 0.8884
+      },
+      "artifact_path": "amazon_service_time_v2/amazon_service_time_v2/model.joblib",
+      "artifact_sha256": "b2db24f752fa8e15290063f9ed85309c66650e46f54bf241d9a1af18ce546f87",
+      "registered_utc": "2026-12-02T14:40:24+00:00"
+    },
+    {
+      "model_id": "travel_time",
+      "version": "travel_time_v2",
+      "capability": "AI-03",
+      "dataset": "Cainiao-AI/LaDe-D (Yantai, 181k orders)",
+      "data_origin": "REAL",
+      "rows_used": 181338,
+      "served_estimator": "lightgbm",
+      "champion_status": "ACTIVE_CHAMPION",
+      "performance_gate_passed": true,
+      "leakage_audit_passed": true,
+      "metrics": {
+        "test_mae": 74.7451,
+        "baseline_mae": 99.0302,
+        "conformal_90_coverage": 0.894
+      },
+      "artifact_path": "lade_travel_time_v2_yantai/lade_travel_time_v2/model.joblib",
+      "artifact_sha256": "31104f9c1e26b7f42ac5b823c1594b6a9ddc3a2b10133f02265ba731a49b0efa",
+      "registered_utc": "2026-12-02T14:40:24+00:00"
+    },
+    {
+      "model_id": "returns",
+      "version": "returns_v1",
+      "capability": "AI-04",
+      "dataset": "Cainiao-AI/LaDe-P (5 cities, 6.13M pickups)",
+      "data_origin": "REAL",
+      "rows_used": 65875,
+      "served_estimator": "lightgbm",
+      "champion_status": "ACTIVE_CHAMPION",
+      "performance_gate_passed": true,
+      "leakage_audit_passed": true,
+      "metrics": {
+        "test_mae": 11.3098,
+        "baseline_mae": 11.9235,
+        "conformal_90_coverage": 0.9076
+      },
+      "artifact_path": "lade_returns_5cities/lade_returns_5cities/model.joblib",
+      "artifact_sha256": "b034d4436945336f515ecec46585b7d79442e8bddfb55a684fe7616f166aef1c",
+      "registered_utc": "2026-12-02T14:40:24+00:00"
+    },
+    {
+      "model_id": "sla_risk",
+      "version": "sla_risk_v1",
+      "capability": "AI-05",
+      "dataset": "Cainiao-AI/LaDe-D (Yantai, 181k orders)",
+      "data_origin": "REAL",
+      "rows_used": 181338,
+      "served_estimator": "hgb",
+      "champion_status": "ACTIVE_CHAMPION",
+      "performance_gate_passed": true,
+      "leakage_audit_passed": true,
+      "metrics": {
+        "test_pr_auc": 0.52887,
+        "baseline_pr_auc": 0.23052,
+        "ece_calibrated": 0.02527
+      },
+      "artifact_path": "lade_sla_risk_yantai/lade_sla_risk_yantai/model.joblib",
+      "artifact_sha256": "9ece4290abf4d4194c9f3af5b8be8d841ed3ee07d44d2db60c71529f1650e756",
+      "registered_utc": "2026-12-02T14:40:24+00:00"
+    },
+    {
+      "model_id": "delivery_failure",
+      "version": "failure_v1",
+      "capability": "AI-05",
+      "dataset": "Amazon LMRRC (898k US stops)",
+      "data_origin": "BENCHMARK",
+      "rows_used": 898413,
+      "served_estimator": "lightgbm",
+      "champion_status": "ACTIVE_CHAMPION",
+      "performance_gate_passed": true,
+      "leakage_audit_passed": true,
+      "metrics": {
+        "test_pr_auc": 0.04326,
+        "baseline_pr_auc": 0.00738,
+        "ece_calibrated": 0.00041
+      },
+      "artifact_path": "amazon_delivery_failure/amazon_delivery_failure/model.joblib",
+      "artifact_sha256": "c3378f7e2e54a81ed00e97786461daf7e9e2838738baf53d5ff483fad642bf0b",
+      "registered_utc": "2026-12-02T14:40:24+00:00"
+    },
+    {
+      "model_id": "anomaly",
+      "version": "anomaly_v3",
+      "capability": "AI-07",
+      "dataset": "Amazon LMRRC (6,112 routes)",
+      "data_origin": "BENCHMARK",
+      "rows_used": 6112,
+      "served_estimator": "isolation_forest",
+      "champion_status": "ACTIVE_CHAMPION",
+      "performance_gate_passed": true,
+      "leakage_audit_passed": true,
+      "metrics": {
+        "test_pr_auc": 0.16321,
+        "test_lift": 3.72,
+        "p95_risk_multiplier": 2.95
+      },
+      "artifact_path": "amazon_anomaly/amazon_anomaly_v3/bundle.joblib",
+      "artifact_sha256": "72edfc53effbac27773df6905d31b9f3ff5e0fd8a5f9ad13f6b7034690a49833",
+      "registered_utc": "2026-12-02T14:40:24+00:00"
+    }
+  ]
+}

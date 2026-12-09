@@ -1,0 +1,6 @@
+# Optional accelerators. The core engine runs without any of these.
+ortools==9.11.4210      # alternative routing engine (engine="ortools")
+lightgbm==4.5.0         # extra GBDT candidate in training (auto-detected)
+pyarrow==18.1.0         # Parquet ingestion
+xgboost==2.1.3         # extra GBDT candidate (auto-detected)
+catboost==1.2.7         # extra GBDT candidate (auto-detected)

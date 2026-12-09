@@ -1,0 +1,45 @@
+dataset_id: lade
+file: raw/lade/returns_all5cities_slots.csv
+task_id: lade_returns_5cities
+capability: AI-04
+kind: regression
+target: pickup_count
+time_col: timestamp
+id_col: row_id
+features:
+  - city_id
+  - region_id
+  - slot_id
+  - day_of_week
+  - is_weekend
+  - day_of_month
+  - month
+  - lag_1d_pickups
+  - lag_2d_pickups
+  - lag_7d_pickups
+  - lag_14d_pickups
+  - rolling_7d_mean
+  - rolling_7d_std
+  - rolling_14d_mean
+  - ewm_7d_mean
+naive_col: lag_1d_pickups
+mapping:
+  pickup_count: pickup_count
+  timestamp: timestamp
+  row_id: row_id
+  city_id: city_id
+  region_id: region_id
+  slot_id: slot_id
+  day_of_week: day_of_week
+  is_weekend: is_weekend
+  day_of_month: day_of_month
+  month: month
+  lag_1d_pickups: lag_1d_pickups
+  lag_2d_pickups: lag_2d_pickups
+  lag_7d_pickups: lag_7d_pickups
+  lag_14d_pickups: lag_14d_pickups
+  rolling_7d_mean: rolling_7d_mean
+  rolling_7d_std: rolling_7d_std
+  rolling_14d_mean: rolling_14d_mean
+  ewm_7d_mean: ewm_7d_mean
+seed: 2026

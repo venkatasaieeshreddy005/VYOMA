@@ -1,0 +1,12 @@
+# Core runtime, pinned for Python 3.11. CPU-only; no GPU/CUDA, no paid services.
+# NOTE: pins were chosen from versions known to exist but could NOT be installed/resolved in the offline build sandbox
+# (where newer versions were used for testing). Run `pip install -r requirements.txt` then `python -m unittest` to confirm on your machine.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.5.2
+joblib==1.4.2
+PyYAML==6.0.2
+fastapi==0.115.6
+pydantic==2.10.3
+uvicorn==0.32.1

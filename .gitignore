@@ -1,0 +1,89 @@
+
+@"
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.vyoma/
+*.key
+*.pem
+secrets/
+credentials/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated artifacts
+artifacts/*
+!artifacts/.gitkeep
+
+# Local datasets
+datasets/raw/
+datasets/processed/
+datasets/external/
+
+# Binary datasets and databases
+*.parquet
+*.joblib
+*.sqlite
+*.sqlite3
+*.db
+*.pkl
+*.pickle
+
+# Other generated model binaries
+*.pt
+*.pth
+*.onnx
+*.h5
+*.keras
+*.safetensors
+
+# Exclude all README files
+*README*
+
+# Legacy implementation
+legacy/
+
+# Internal review and interview guides
+docs/INTERVIEW_GUIDE.md
+docs/REVIEWER_GUIDE.md
+docs/AUDIT_LEGACY_SIE.md
+
+# Temporary files and logs
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Python packaging/build output
+build/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db
+"@ | Set-Content ".gitignore" -Encoding UTF8
+# Generated training runs and model outputs
+/models/jobs/
+
+# Generated evidence and benchmark outputs
+/docs/evidence/
+/docs/figures/
+/docs/vyoma_7model_benchmarks.csv
+
+# Local instruction file
+/start-application.txt
+
+# Generated training runs
+/models/jobs/
